@@ -7,6 +7,10 @@ inputs:
     required: false
     default: 'latest'
 
+branding:
+  icon: 'moon'
+  color: 'blue'
+
 runs:
   using: 'composite'
   steps:
