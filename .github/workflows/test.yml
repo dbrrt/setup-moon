@@ -1,0 +1,35 @@
+name: Test Action
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-latest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run setup-moon (latest)
+        uses: ./
+
+      - name: Verify moon is on PATH
+        run: moon --version
+
+  test-specific-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run setup-moon (pinned version)
+        uses: ./
+        with:
+          version: '1.30.0'
+
+      - name: Verify correct version
+        run: |
+          VERSION=$(moon --version)
+          echo "Installed: $VERSION"
+          echo "$VERSION" | grep -q "1.30.0"
